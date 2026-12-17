@@ -1,71 +1,726 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiran Dangi | IT Portfolio</title>
+<meta name="description" content="Kiran Dangi's IT portfolio showcasing hands-on projects in IT support, Active Directory, Microsoft 365, cloud administration and networking.">
+<title>Kiran Dangi | IT Support Portfolio</title>
+
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 700px; margin: auto; padding: 20px; line-height: 1.6; color: #222; }
-  h1 { margin-bottom: 0; }
-  button { padding: 8px 14px; margin: 0 6px 6px 0; border: 1px solid #1f5fbf; border-radius: 20px; background: white; color: #1f5fbf; cursor: pointer; }
-  button.active { background: #1f5fbf; color: white; }
-  details { border: 1px solid #ccc; border-radius: 8px; padding: 14px; margin-top: 12px; }
-  summary { font-weight: bold; cursor: pointer; }
-  a { color: #1f5fbf; }
+:root {
+  --bg: #0b1120;
+  --surface: #111c30;
+  --card: #142139;
+  --border: #263752;
+  --text: #f1f5f9;
+  --muted: #a1aec2;
+  --blue: #60a5fa;
+  --accent: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1080px, 90%);
+  margin: auto;
+}
+
+/* Navigation */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,17,32,.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.nav-content {
+  min-height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: white;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+/* Hero */
+
+.hero {
+  padding: 115px 0 105px;
+  background:
+    radial-gradient(ellipse at 85% 30%, rgba(37,99,235,.17), transparent 45%);
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.12;
+  margin: 20px 0;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 650px;
+  font-size: 17px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* Sections */
+
+section {
+  padding: 80px 0;
+  scroll-margin-top: 75px;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+/* About */
+
+.about-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 14px;
+}
+
+.about-box p {
+  color: var(--muted);
+}
+
+/* Skills */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.skill-card h3 {
+  font-size: 17px;
+  margin-bottom: 13px;
+  color: var(--blue);
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Projects */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 9px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px;
+  transition: .25s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.project-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: rgba(37,99,235,.17);
+  border-radius: 10px;
+  color: var(--blue);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.project-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  background: #1d2d47;
+  color: #bfdbfe;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.project-link {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+/* Education and certifications */
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.info-card h3 {
+  margin-bottom: 6px;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Contact */
+
+.contact-box {
+  text-align: center;
+  padding: 55px 25px;
+  background: linear-gradient(135deg, #142c50, #111c30);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 15px auto 25px;
+  max-width: 500px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width: 700px) {
+  .nav-content {
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+}
 </style>
 </head>
+
 <body>
-  <h1>Kiran Dangi</h1>
-  <p>Computer Systems Technician, Seneca (April 2025). Looking for help desk and IT support roles.</p>
-  <p><a href="https://github.com/K33run">My GitHub</a></p>
 
-  <h2>Projects</h2>
-  <button class="active" onclick="show('all', this)">All</button>
-  <button onclick="show('helpdesk', this)">Help Desk</button>
-  <button onclick="show('cloud', this)">Cloud</button>
-  <button onclick="show('network', this)">Networking</button>
+<!-- NAVIGATION -->
 
-  <details data-type="helpdesk network">
-    <summary>Active Directory Home Lab</summary>
-    <p>Windows Server 2022 domain in VMware with DNS, DHCP, RRAS, Group Policy, shared folder permissions, two domain-joined Windows clients and help desk tasks.</p>
-  </details>
+<nav>
+  <div class="container nav-content">
+    <a href="#home" class="logo">KIRAN<span>.</span></a>
 
-  <details data-type="helpdesk cloud">
-    <summary>Entra ID Help Desk Lab</summary>
-    <p>Help desk tasks in Microsoft Entra ID.</p>
-    <a href="https://github.com/K33run/Entra-id-helpdesk-lab">View on GitHub</a>
-  </details>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <details data-type="cloud">
-    <summary>Microsoft Cloud Administration</summary>
-    <p>Users and licenses in the Microsoft 365 Admin Center, Outlook email, OneDrive file sharing, and Entra ID password reset and recovery.</p>
-  </details>
+<!-- HERO -->
 
-  <details data-type="helpdesk">
-    <summary>osTicket Help Desk</summary>
-    <p>Help desk ticketing system project.</p>
-    <a href="https://github.com/K33run/osticket-helpdesk-project">View on GitHub</a>
-  </details>
+<header class="hero" id="home">
+  <div class="container">
+    <p class="eyebrow">IT Support | Help Desk | System Administration</p>
 
-  <details data-type="network">
-    <summary>CCNA Network Lab</summary>
-    <p>VLANs for HR, IT and Sales, router-on-a-stick, 802.1Q trunking, DHCP and inter-VLAN routing using an ISR4331 router, two 2960 switches and 15 PCs.</p>
-  </details>
+    <h1>Hi, I'm Kiran<br><span>Kiran Dangi.</span></h1>
 
-  <h2>Certification</h2>
-  <p>CompTIA Network+ (in progress, expected February 2027)</p>
+    <p class="hero-description">
+      Computer Systems Technician graduate from Seneca Polytechnic
+      with hands-on experience building IT labs, managing Windows
+      environments, configuring networks and troubleshooting
+      technical issues. Currently seeking entry-level IT Support
+      and Help Desk opportunities.
+    </p>
 
-  <h2>Languages</h2>
-  <p>English, Nepali, Hindi</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">Explore My Projects →</a>
+      <a href="https://github.com/K33run"
+         target="_blank" rel="noopener noreferrer"
+         class="btn btn-outline">GitHub Profile ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Introduction</p>
+      <h2>About Me</h2>
+    </div>
+
+    <div class="about-box">
+      <p>
+        I am a Computer Systems Technician graduate from
+        Seneca Polytechnic with a strong interest in IT support,
+        systems administration and networking.
+
+        Through hands-on projects, I have worked with Windows
+        Server, Active Directory, Microsoft Entra ID, Microsoft 365,
+        Linux-based services, ticketing systems and Cisco networking.
+
+        I enjoy troubleshooting technical problems, documenting
+        solutions and building practical environments to strengthen
+        my technical knowledge.
+
+        My goal is to begin my career in IT support and continue
+        developing my skills in enterprise IT environments.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Technical knowledge</p>
+      <h2>Technical Skills</h2>
+      <p>Technologies and tools used in my hands-on projects.</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Operating Systems</h3>
+        <p>Windows 10/11, Windows Server 2022, Ubuntu Linux</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Identity & Administration</h3>
+        <p>Active Directory, Microsoft Entra ID, Group Policy, User Management</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Networking</h3>
+        <p>TCP/IP, DNS, DHCP, VLANs, 802.1Q, Inter-VLAN Routing, RRAS</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Cloud & Productivity</h3>
+        <p>Microsoft 365 Admin Center, Outlook, OneDrive</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>IT Support</h3>
+        <p>osTicket, Ticket Management, Troubleshooting, Technical Documentation</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Virtualization & Tools</h3>
+        <p>VMware, Cisco Packet Tracer, Windows PowerShell</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="eyebrow">Practical experience</p>
+      <h2>My Projects</h2>
+      <p>Hands-on labs demonstrating my technical knowledge and problem-solving abilities.</p>
+    </div>
+
+    <div class="filters" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+      <button class="filter-btn" data-filter="helpdesk" aria-pressed="false">Help Desk</button>
+      <button class="filter-btn" data-filter="cloud" aria-pressed="false">Cloud</button>
+      <button class="filter-btn" data-filter="network" aria-pressed="false">Networking</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card" data-category="helpdesk network">
+        <div class="project-icon">AD</div>
+        <h3>Active Directory Home Lab</h3>
+        <p>
+          Built a Windows Server 2022 domain environment using VMware.
+          Configured DNS, DHCP, RRAS, Group Policy, shared folder
+          permissions and two domain-joined Windows clients.
+        </p>
+        <div class="tags">
+          <span class="tag">Windows Server 2022</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">DNS</span>
+          <span class="tag">DHCP</span>
+          <span class="tag">GPO</span>
+          <span class="tag">VMware</span>
+        </div>
+        <span class="project-link">Hands-on Lab Project</span>
+      </article>
+
+      <article class="project-card" data-category="helpdesk cloud">
+        <div class="project-icon">ID</div>
+        <h3>Entra ID Help Desk Lab</h3>
+        <p>
+          Practiced identity administration and help desk tasks
+          using Microsoft Entra ID, focusing on user account
+          management and identity troubleshooting.
+        </p>
+        <div class="tags">
+          <span class="tag">Microsoft Entra ID</span>
+          <span class="tag">Identity Management</span>
+          <span class="tag">Help Desk</span>
+        </div>
+        <a class="project-link"
+           href="https://github.com/K33run/Entra-id-helpdesk-lab"
+           target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+      </article>
+
+      <article class="project-card" data-category="cloud">
+        <div class="project-icon">M365</div>
+        <h3>Microsoft Cloud Administration</h3>
+        <p>
+          Practiced Microsoft 365 administration, including
+          user and license management, Outlook email,
+          OneDrive file sharing and Entra ID password recovery.
+        </p>
+        <div class="tags">
+          <span class="tag">Microsoft 365</span>
+          <span class="tag">Outlook</span>
+          <span class="tag">OneDrive</span>
+          <span class="tag">Entra ID</span>
+        </div>
+        <span class="project-link">Cloud Administration Lab</span>
+      </article>
+
+      <article class="project-card" data-category="helpdesk">
+        <div class="project-icon">IT</div>
+        <h3>osTicket Help Desk Project</h3>
+        <p>
+          Built a help desk ticketing environment on Ubuntu Server.
+          Configured departments, agents and support workflows,
+          and practiced troubleshooting realistic IT support tickets.
+        </p>
+        <div class="tags">
+          <span class="tag">osTicket</span>
+          <span class="tag">Ubuntu</span>
+          <span class="tag">Apache</span>
+          <span class="tag">MariaDB</span>
+          <span class="tag">Ticket Management</span>
+        </div>
+        <a class="project-link"
+           href="https://github.com/K33run/osticket-helpdesk-project"
+           target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+      </article>
+
+      <article class="project-card" data-category="network">
+        <div class="project-icon">CCNA</div>
+        <h3>Cisco Networking Lab</h3>
+        <p>
+          Designed a multi-department network with HR, IT and Sales
+          VLANs. Configured router-on-a-stick, 802.1Q trunking,
+          DHCP and inter-VLAN routing using Cisco equipment
+          simulations.
+        </p>
+        <div class="tags">
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">VLAN</span>
+          <span class="tag">DHCP</span>
+          <span class="tag">Routing</span>
+          <span class="tag">802.1Q</span>
+        </div>
+        <span class="project-link">Networking Lab Project</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Academic background</p>
+      <h2>Education & Certifications</h2>
+    </div>
+
+    <div class="info-card">
+      <h3>Computer Systems Technician – Networking</h3>
+      <p>Seneca Polytechnic | Toronto, Ontario</p>
+      <p>Graduated April 2025</p>
+    </div>
+
+    <div class="info-card">
+      <h3>CompTIA Network+</h3>
+      <p>Currently preparing for certification.</p>
+      <span class="status">IN PROGRESS · EXPECTED FEBRUARY 2027</span>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+
+<section id="languages">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Communication</p>
+      <h2>Languages</h2>
+    </div>
+    <div class="tags">
+      <span class="tag">English</span>
+      <span class="tag">Nepali</span>
+      <span class="tag">Hindi</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Let's Connect</h2>
+      <p>
+        I'm interested in entry-level IT Support, Help Desk,
+        Service Desk and Desktop Support opportunities.
+        Feel free to explore my projects and connect with me.
+      </p>
+
+      <a href="https://github.com/K33run"
+         target="_blank" rel="noopener noreferrer"
+         class="btn btn-primary">Visit My GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Kiran Dangi | IT Portfolio</p>
+    <p>Built with HTML, CSS and JavaScript.</p>
+  </div>
+</footer>
 
 <script>
-  function show(type, clicked) {
-    document.querySelectorAll('details').forEach(card => {
-      card.hidden = type !== 'all' && !card.dataset.type.includes(type);
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+
+    filterButtons.forEach(btn => {
+      btn.classList.remove("active");
+      btn.setAttribute("aria-pressed", "false");
     });
-    document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-    clicked.classList.add('active');
-  }
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+
+    projectCards.forEach(card => {
+      const categories = card.dataset.category.split(" ");
+      card.hidden = filter !== "all" && !categories.includes(filter);
+    });
+  });
+});
 </script>
+
 </body>
 </html>
