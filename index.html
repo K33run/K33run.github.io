@@ -217,6 +217,27 @@ section {
 
 /* Projects */
 
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.project-gallery img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.project-gallery img:hover {
+  transform: scale(1.03);
+  border-color: var(--blue);
+}
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -541,6 +562,20 @@ footer {
           Configured DNS, DHCP, RRAS, Group Policy, shared folder
           permissions and two domain-joined Windows clients.
         </p>
+        <div class="project-gallery">
+  <img src="images/active-directory.png"
+       alt="Active Directory Users and Computers">
+
+  <img src="images/dhcp-scope.png"
+       alt="Windows Server DHCP scope configuration">
+
+  <img src="images/dns-manager.png"
+       alt="Windows Server DNS Manager">
+
+  <img src="images/group-policy-management.png"
+       alt="Group Policy Management">
+</div>
+        
         <div class="tags">
           <span class="tag">Windows Server 2022</span>
           <span class="tag">Active Directory</span>
